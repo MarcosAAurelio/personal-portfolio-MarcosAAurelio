@@ -24,7 +24,7 @@ const translations = {
     experienceDescription: "Atendimento presencial e remoto, triagem e acompanhamento de chamados, diagnóstico de incidentes e suporte à configuração de estações de trabalho, sistemas e periféricos.",
     focusTitle: "Áreas de interesse", security: "Segurança da informação", softwareDevelopment: "Desenvolvimento de software",
     languagesTitle: "Idiomas", englishLevel: "Inglês · B2",
-    projectsTitle: "Projetos", projectsLead: "Projetos em Java com aplicações web e desktop.",
+    projectsTitle: "Projetos", projectsLead: "Sites responsivos e aplicações web e desktop.",
     allGitHub: "Ver meu perfil no GitHub",
     contactTitle: "Contato", contactLead: "Tenho interesse em estágios e vagas de desenvolvimento de software. Também gosto de conversar sobre tecnologia.",
     getInTouch: "Entre em contato", contactPrompt: "Escolha o canal que preferir. Responderei assim que possível.",
@@ -57,7 +57,7 @@ const translations = {
     experienceDescription: "On-site and remote support, ticket triage and follow-up, incident diagnosis, and help configuring workstations, systems and peripherals.",
     focusTitle: "Areas of interest", security: "Information security", softwareDevelopment: "Software development",
     languagesTitle: "Languages", englishLevel: "English · B2",
-    projectsTitle: "Projects", projectsLead: "Java projects covering web and desktop applications.",
+    projectsTitle: "Projects", projectsLead: "Responsive websites, web apps and desktop software.",
     allGitHub: "Visit my GitHub profile",
     contactTitle: "Contact", contactLead: "I'm interested in internships and software development roles. I'm also happy to talk about technology.",
     getInTouch: "Get in touch", contactPrompt: "Choose your preferred channel. I'll respond as soon as I can.",
@@ -68,6 +68,16 @@ const translations = {
 };
 
 const projects = [
+  {
+    title: { pt: "Candy House", en: "Candy House" },
+    description: {
+      pt: "Portfólio responsivo de uma confeitaria. A galeria reúne fotos e vídeos das encomendas e permite salvar os trabalhos favoritos no navegador.",
+      en: "A responsive bakery portfolio with photos and videos of custom orders. Visitors can save their favorites in the browser.",
+    },
+    tags: { pt: "HTML · CSS · JavaScript", en: "HTML · CSS · JavaScript" },
+    icon: "icon-cake", color: "linear-gradient(135deg, #f6b895, #ad5749)",
+  },
+
   {
     title: { pt: "Conversor de Moedas", en: "Currency Converter" },
     description: {
@@ -287,7 +297,16 @@ function renderProjects() {
       art.style.setProperty("--project-bg", project.color);
       const symbol = document.createElement("span");
       symbol.className = "project-art-icon";
-      symbol.textContent = project.symbol;
+      symbol.setAttribute("aria-hidden", "true");
+      if (project.icon) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const use = document.createElementNS(svg.namespaceURI, "use");
+        use.setAttribute("href", "#" + project.icon);
+        svg.append(use);
+        symbol.append(svg);
+      } else {
+        symbol.textContent = project.symbol;
+      }
       art.append(symbol);
     }
     if (project.website || project.repository) {
