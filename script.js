@@ -75,6 +75,7 @@ const projects = [
       en: "A responsive bakery portfolio with photos and videos of custom orders. Visitors can save their favorites in the browser.",
     },
     tags: { pt: "HTML · CSS · JavaScript", en: "HTML · CSS · JavaScript" },
+    website: "https://candyhouse-confeitaria.pages.dev/",
     video: "assets/projects/candy-house.mp4",
     images: [
       { src: "assets/projects/candy-1.webp", alt: { pt: "Página inicial da Candy House com bolo de frutas vermelhas", en: "Candy House homepage featuring a berry cake" } },
