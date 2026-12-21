@@ -75,7 +75,14 @@ const projects = [
       en: "A responsive bakery portfolio with photos and videos of custom orders. Visitors can save their favorites in the browser.",
     },
     tags: { pt: "HTML · CSS · JavaScript", en: "HTML · CSS · JavaScript" },
-    icon: "icon-cake", color: "linear-gradient(135deg, #f6b895, #ad5749)",
+    video: "assets/projects/candy-house.mp4",
+    images: [
+      { src: "assets/projects/candy-1.webp", alt: { pt: "Página inicial da Candy House com bolo de frutas vermelhas", en: "Candy House homepage featuring a berry cake" } },
+      { src: "assets/projects/candy-9.webp", alt: { pt: "Cardápio com opções de recheio", en: "Menu with cake filling options" } },
+      { src: "assets/projects/candy-13.webp", alt: { pt: "Galeria de bolos com botões de favoritos", en: "Cake gallery with favorite buttons" } },
+      { src: "assets/projects/candy-17.webp", alt: { pt: "Ficha do bolo Coroa de morangos", en: "Strawberry crown cake details" } },
+      { src: "assets/projects/candy-33.webp", alt: { pt: "Início, cardápio e galeria no celular", en: "Mobile homepage, menu and gallery" } },
+    ],
   },
 
   {
@@ -218,6 +225,20 @@ projectImageDialog.addEventListener("close", () => {
   moveEnlargedImage = null;
 });
 
+const videoDialog = document.querySelector("#project-video");
+const player = videoDialog.querySelector("video");
+const closeVideo = videoDialog.querySelector("button");
+closeVideo.addEventListener("click", () => videoDialog.close());
+videoDialog.addEventListener("click", (event) => {
+  if (event.target === videoDialog) videoDialog.close();
+});
+videoDialog.addEventListener("close", () => {
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  root.classList.remove("project-image-open");
+});
+
 function renderProjects() {
   const grid = document.querySelector("#project-grid");
   grid.replaceChildren(...projects.map((project) => {
@@ -288,7 +309,7 @@ function renderProjects() {
         const next = document.createElement("button");
         next.type = "button";
         next.className = "project-next";
-        next.setAttribute("aria-label", language === "pt" ? "Próxima foto do Conversor de Moedas" : "Next Currency Converter photo");
+        next.setAttribute("aria-label", language === "pt" ? `Próxima foto de ${project.title.pt}` : `Next ${project.title.en} photo`);
         next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
         next.addEventListener("click", () => moveImage(1));
         art.append(next, status);
@@ -298,20 +319,30 @@ function renderProjects() {
       const symbol = document.createElement("span");
       symbol.className = "project-art-icon";
       symbol.setAttribute("aria-hidden", "true");
-      if (project.icon) {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        const use = document.createElementNS(svg.namespaceURI, "use");
-        use.setAttribute("href", "#" + project.icon);
-        svg.append(use);
-        symbol.append(svg);
-      } else {
-        symbol.textContent = project.symbol;
-      }
+      symbol.textContent = project.symbol;
       art.append(symbol);
     }
-    if (project.website || project.repository) {
+    if (project.video || project.website || project.repository) {
       const links = document.createElement("div");
       links.className = "project-links";
+      if (project.video) {
+        const play = document.createElement("button");
+        play.type = "button";
+        play.setAttribute("aria-haspopup", "dialog");
+        play.textContent = language === "pt" ? "▶ Ver vídeo" : "▶ Watch video";
+        play.addEventListener("click", () => {
+          const label = project.title[language] + (language === "pt" ? " — Apresentação" : " — Site tour");
+          videoDialog.setAttribute("aria-label", label);
+          player.setAttribute("aria-label", label);
+          closeVideo.setAttribute("aria-label", language === "pt" ? "Fechar vídeo" : "Close video");
+          player.poster = project.images[0].src;
+          player.src = project.video;
+          videoDialog.showModal();
+          root.classList.add("project-image-open");
+          player.play().catch(() => { /* Native controls remain available. */ });
+        });
+        links.append(play);
+      }
       for (const [url, label] of [
         [project.website, language === "pt" ? "Ver site" : "Live site"],
         [project.repository, "GitHub"],

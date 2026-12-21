@@ -167,7 +167,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .project-image-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 56px 20px 20px; border: 0; background: transparent; }
 .project-image-dialog[open] { display: grid; place-items: center; }
 .project-image-dialog::backdrop { background: rgba(0, 0, 0, .88); }
-.project-image-dialog > img { display: block; width: 100%; height: calc(100dvh - 76px); min-width: 0; min-height: 0; object-fit: contain; }
+.project-image-dialog > :is(img, video) { display: block; width: 100%; height: calc(100dvh - 76px); min-width: 0; min-height: 0; object-fit: contain; }
 .project-image-close { position: absolute; top: 8px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
 .project-image-close:hover { color: var(--accent); }
 .project-zoom-nav { position: absolute; top: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
@@ -178,12 +178,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .project-zoom-status { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 8px; background: var(--card); color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
 .project-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top; }
 .project-links { position: absolute; z-index: 2; left: 10px; bottom: 10px; display: flex; gap: 6px; }
-.project-links a, .project-next, .project-image-status { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; }
-.project-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; font-size: 12px; font-weight: 600; }
+.project-links :is(a, button), .project-next, .project-image-status { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; }
+.project-links :is(a, button) { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; font-size: 12px; font-weight: 600; }
 .project-next { position: absolute; right: 10px; top: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; }
 .project-next svg { width: 22px; height: 22px; }
-.project-next:hover, .project-links a:hover { color: var(--accent); border-color: var(--accent); }
-.project-next:focus-visible, .project-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-next:hover, .project-links :is(a, button):hover { color: var(--accent); border-color: var(--accent); }
+.project-next:focus-visible, .project-links :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-image-status { position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; font-size: 11px; font-variant-numeric: tabular-nums; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 34px; color: var(--accent); font-weight: 600; }
 .text-link svg, .primary-link svg, .contact-methods svg { width: 16px; height: 16px; flex: none; }
